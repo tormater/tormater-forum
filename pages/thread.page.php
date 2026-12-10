@@ -203,7 +203,7 @@ while ($post = $posts->fetch_assoc())
         $post_data["buttons"] = $template->render("templates/post/post_buttons.html",$buttons_data);
     }
     
-    if (get_role_permissions() & PERM_CREATE_POST) 
+    if (get_role_permissions() & PERM_CREATE_POST && $draft != 1) 
     {
         $post_data["quote"] = $template->render("templates/post/post_quote.html",array("id" => $post["postid"],"quote_label" => $lang["thread.QuotePost"]));
     }
